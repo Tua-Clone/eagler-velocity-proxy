@@ -1,4 +1,3 @@
 listeners:
   listener_01:
     address: 0.0.0.0:8080
-    inject_address: 0.0.0.0:25577

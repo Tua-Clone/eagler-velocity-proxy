@@ -8,7 +8,7 @@ RUN mkdir -p plugins && \
     URL=$(curl -fsSL "https://$P/versions/$VER/builds/latest" | jq -r '.downloads."server:default".url') && \
     curl -fsSL "$URL" -o velocity.jar && \
     M1="api.modrinth" && \
-    M2="com/v2/project/eaglerxserver/version" && \
+    M2="com/v2/project/eaglercraftxserver/version" && \
     EAGLER_URL=$(curl -fsSL "https://$M1.$M2" | jq -r '.[0].files[0].url') && \
     curl -fsSL "$EAGLER_URL" -o plugins/EaglerXServer.jar
 EXPOSE 10000

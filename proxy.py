@@ -21,7 +21,7 @@ async def handle(cr, cw):
         cw.close()
         return
     sr = sw = None
-    for port in (8080, 8081, 25565):
+    for port in (25577,):
         try:
             sr, sw = await asyncio.open_connection("127.0.0.1", port)
             break

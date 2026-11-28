@@ -30,7 +30,7 @@ async def handle(cr, cw):
         cw.close()
         return
     sr = sw = None
-        for port in (8080, 25577):
+    for port in (8080, 25577):
         try:
             sr, sw = await asyncio.open_connection("127.0.0.1", port)
             log("connected to backend port", port)

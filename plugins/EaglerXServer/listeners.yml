@@ -1,4 +1,0 @@
-listener_01:
-  address: 0.0.0.0:10000
-  inject_address: 127.0.0.1:25577
-  http_server: true

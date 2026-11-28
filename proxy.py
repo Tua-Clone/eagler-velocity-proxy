@@ -20,7 +20,16 @@ async def handle(cr, cw):
         await cw.drain()
         cw.close()
         return
-    sr, sw = await asyncio.open_connection("127.0.0.1", 8081)
+    sr = sw = None
+    for port in (8080, 8081, 25565):
+        try:
+            sr, sw = await asyncio.open_connection("127.0.0.1", port)
+            break
+        except Exception:
+            continue
+    if not sw:
+        cw.close()
+        return
     sw.write(first)
     await sw.drain()
     await asyncio.gather(pipe(cr, sw), pipe(sr, cw))

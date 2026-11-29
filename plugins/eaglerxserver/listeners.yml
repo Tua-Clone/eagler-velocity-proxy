@@ -1,4 +1,4 @@
 listeners:
   listener_01:
     address: 0.0.0.0:10000
-    inject_address: 0.0.0.0:25577
+    inject_address: 0.0.0.0:10000

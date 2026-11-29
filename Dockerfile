@@ -1,8 +1,8 @@
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /proxy
-RUN apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=5 update && \
-    apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=5 install -y --no-install-recommends curl jq && \
-    rm -rf /var/lib/apt/lists/*
+RUN curl -4 -fsSL --retry 5 -o /usr/local/bin/jq \
+      https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64 && \
+    chmod +x /usr/local/bin/jq
 COPY . .
 RUN mkdir -p plugins && \
     P="fill.papermc.io/v3/projects/velocity" && \
